@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — CocoSense</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#f5f0e8;--bark:#2c1a0e;--palm:#3a6b35;--leaf:#5d9c52;--sun:#e8a020;--husk:#c47b3a;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'DM Sans',sans-serif;background:var(--bark);min-height:100vh;display:grid;grid-template-columns:1fr 1fr;}
+
+  .panel-left{background:linear-gradient(145deg,#1a0f07 0%,#2c1a0e 50%,#3a2210 100%);display:flex;flex-direction:column;justify-content:center;padding:4rem;position:relative;overflow:hidden;}
+  .panel-left::before{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(93,156,82,.2) 0%,transparent 65%);bottom:-50px;right:-80px;}
+  .brand-logo{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--cream);text-decoration:none;display:flex;align-items:center;gap:.5rem;margin-bottom:3rem;z-index:1;position:relative;}
+  .brand-logo span{color:var(--leaf);}
+  .perks{list-style:none;z-index:1;position:relative;}
+  .perk{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem;}
+  .perk-icon{width:40px;height:40px;border-radius:50%;background:rgba(93,156,82,.2);border:1px solid rgba(93,156,82,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;}
+  .perk-text h4{font-size:.95rem;color:var(--cream);font-weight:500;margin-bottom:.2rem;}
+  .perk-text p{font-size:.82rem;color:rgba(245,240,232,.5);font-weight:300;line-height:1.5;}
+
+  .panel-right{background:var(--cream);display:flex;align-items:center;justify-content:center;padding:3rem 4rem;border-radius:2rem 0 0 2rem;}
+  .form-box{width:100%;max-width:400px;}
+  .form-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--bark);margin-bottom:.4rem;}
+  .form-sub{font-size:.9rem;color:#7a6050;margin-bottom:2.2rem;font-weight:300;}
+  .form-sub a{color:var(--palm);text-decoration:none;font-weight:500;}
+  label{display:block;font-size:.82rem;font-weight:500;color:var(--bark);margin-bottom:.45rem;letter-spacing:.03em;}
+  .form-group{margin-bottom:1.4rem;}
+  input[type="text"],input[type="password"]{width:100%;padding:.8rem 1.1rem;border:1.5px solid rgba(44,26,14,.18);border-radius:.7rem;background:#fff;font-family:'DM Sans',sans-serif;font-size:.95rem;color:var(--bark);outline:none;transition:border-color .2s,box-shadow .2s;}
+  input:focus{border-color:var(--leaf);box-shadow:0 0 0 3px rgba(93,156,82,.15);}
+  .hint{font-size:.78rem;color:#9a8070;margin-top:.35rem;}
+  .btn-submit{width:100%;padding:.9rem;background:var(--palm);color:#fff;border:none;border-radius:.7rem;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:500;cursor:pointer;transition:background .2s,transform .2s;margin-top:.5rem;}
+  .btn-submit:hover{background:var(--leaf);transform:translateY(-2px);}
+  .error-msg{background:#fde8e8;border:1px solid #f5a5a5;border-radius:.6rem;padding:.8rem 1rem;color:#a03030;font-size:.88rem;margin-bottom:1.2rem;}
+  .terms{font-size:.78rem;color:#9a8070;text-align:center;margin-top:1.2rem;line-height:1.5;}
+
+  @media(max-width:768px){body{grid-template-columns:1fr;}.panel-left{display:none;}.panel-right{border-radius:0;padding:3rem 2rem;}}
+</style>
+</head>
+<body>
+
+<div class="panel-left">
+  <a href="/" class="brand-logo">🥥 Coco<span>AI</span></a>
+  <ul class="perks">
+    <li class="perk">
+      <div class="perk-icon">🥥</div>
+      <div class="perk-text"><h4>Maturity Classification</h4><p>Instantly classify tender, semi-mature, mature, or over-mature coconuts from a photo.</p></div>
+    </li>
+    <li class="perk">
+      <div class="perk-icon">🌤</div>
+      <div class="perk-text"><h4>Real-Time Weather Fusion</h4><p>Live climate data merged with image analysis for context-aware, accurate results.</p></div>
+    </li>
+    <li class="perk">
+      <div class="perk-icon">📋</div>
+      <div class="perk-text"><h4>Classification History</h4><p>Every result saved securely — track ripening patterns across seasons.</p></div>
+    </li>
+  </ul>
+</div>
+
+<div class="panel-right">
+  <div class="form-box">
+    <h1 class="form-title">Create account</h1>
+    <p class="form-sub">Already have one? <a href="/login">Sign in →</a></p>
+
+    <!-- {% if error %}<div class="error-msg">{{ error }}</div>{% endif %} -->
+
+    <form method="POST" action="/register">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="e.g. john_farmer" required autofocus>
+        <p class="hint">Choose a unique username.</p>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Minimum 6 characters" required>
+      </div>
+      <div class="form-group">
+        <label for="confirm">Confirm Password</label>
+        <input type="password" id="confirm" name="confirm" placeholder="Repeat your password" required>
+      </div>
+      <button type="submit" class="btn-submit">Create My Account</button>
+    </form>
+    <p class="terms">By registering you agree to our Terms of Service and Privacy Policy.</p>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ</title>
+    <style>
+        /* Import a Serif font for the headings to match the 'Everything you need' style */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    --bg-cream: #f9f7f2;
+    --text-dark: #3c2f2f; /* Deep brownish-charcoal */
+    --card-green: #e9f2e9;
+    --accent-green: #4a6741;
+    --white: #ffffff;
+}
+
+body {
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Hero Section Styling */
+.hero {
+    text-align: left;
+    padding: 80px 10% 40px 10%;
+    max-width: 1200px;
+}
+
+.hero h1 {
+    font-family: 'DM+Serif+Display', serif;
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+    letter-spacing: -1px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+/* Search Bar Styling */
+.search-container {
+    position: relative;
+    max-width: 500px;
+}
+
+.search-box {
+    width: 100%;
+    padding: 15px 20px 15px 50px;
+    border-radius: 50px;
+    border: 1px solid rgba(0,0,0,0.1);
+    background: var(--white);
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-box:focus {
+    border-color: var(--accent-green);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.search-icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.5;
+}
+
+/* FAQ Container & Cards */
+.faq-container {
+    padding: 0 10% 100px 10%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.faq-category {
+    margin-bottom: 20px;
+}
+
+.category-title {
+    font-family: 'DM+Serif+Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    padding-left: 10px;
+}
+
+/* The Card Style from the image */
+.faq-item {
+    background-color: var(--card-green);
+    border-radius: 24px; /* Large rounded corners like the image */
+    margin-bottom: 15px;
+    padding: 10px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.faq-item.active {
+    background-color: var(--white);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid var(--card-green);
+}
+
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+}
+
+.faq-icon {
+    font-size: 0.8rem;
+    transition: transform 0.3s;
+    opacity: 0.5;
+}
+
+.active .faq-icon {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    padding: 0 20px;
+}
+
+.active .faq-answer {
+    max-height: 500px;
+    padding: 0 20px 25px 20px;
+}
+
+.highlight {
+    color: var(--accent-green);
+    font-weight: 600;
+}
+
+.answer-list {
+    padding-left: 20px;
+    margin-top: 10px;
+}
+
+.answer-list li {
+    margin-bottom: 8px;
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    .faq-container { grid-template-columns: 1fr; }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Frequently Asked Questions</h1>
+        <p>Simple answers to help coconut farmers make better harvest decisions.</p>
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-box" id="searchBox" placeholder="Search FAQ...">
+        </div>
+    </section>
+
+    <!-- FAQ Container -->
+    <div class="faq-container">
+
+        <!-- Farmer Questions -->
+        <div class="faq-category">
+            <h2 class="category-title">🌴 Farmer Guide</h2>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>What is CocoAI?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>CocoAI helps farmers <span class="highlight">identify the right time to harvest coconuts</span>. You just upload a photo, and it tells you the maturity stage.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>How do I use CocoAI?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Using CocoAI is very simple:</p>
+                    <ul class="answer-list">
+                        <li>Take a clear photo of the coconut</li>
+                        <li>Upload it to the system</li>
+                        <li>Enter basic weather details</li>
+                        <li>Get the maturity result instantly</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Which stage is best for harvesting?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p><span class="highlight">Stage 3 (Mature)</span> is best for most farmers.</p>
+                    <ul class="answer-list">
+                        <li>Good for oil extraction</li>
+                        <li>High yield</li>
+                        <li>Best quality kernel</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Can I use CocoAI on my phone?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes, you can use CocoAI on your mobile browser. Just open the website and upload your image.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Image & Usage -->
+        <div class="faq-category">
+            <h2 class="category-title">📸 Image & Usage</h2>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>What kind of photo should I upload?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <ul class="answer-list">
+                        <li>Take a clear photo</li>
+                        <li>Show the full coconut</li>
+                        <li>Use good lighting (daylight is best)</li>
+                        <li>Avoid blurry images</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>How often should I check my coconuts?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>It is recommended to check:</p>
+                    <ul class="answer-list">
+                        <li>Once every week during growth</li>
+                        <li>More frequently near harvest time</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Farming Help -->
+        <div class="faq-category">
+            <h2 class="category-title">🌾 Farming Help</h2>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>What happens if I harvest too late?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>If harvested late:</p>
+                    <ul class="answer-list">
+                        <li>Water content reduces</li>
+                        <li>Quality may drop</li>
+                        <li>Risk of spoilage increases</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>What happens if I harvest too early?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>If harvested early:</p>
+                    <ul class="answer-list">
+                        <li>Less kernel (meat)</li>
+                        <li>Lower oil yield</li>
+                        <li>Mainly useful for coconut water</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Do I need internet to use CocoAI?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes, internet is required to upload images and get results.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Support -->
+        <div class="faq-category">
+            <h2 class="category-title">💬 Support</h2>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>Who can I contact for help?</span>
+                    <span class="faq-icon">▼</span>
+                </button>
+                <div class="faq-answer">
+                    <p>You can contact us anytime:</p>
+                    <ul class="answer-list">
+                        <li>Email: support@cocoai.com</li>
+                        <li>We will respond within 24 hours</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const faqItems = document.querySelectorAll('.faq-item');
+        const searchBox = document.getElementById('searchBox');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+
+                faqItems.forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                    otherItem.querySelector('.faq-question').classList.remove('active');
+                });
+
+                if (!isActive) {
+                    item.classList.add('active');
+                    question.classList.add('active');
+                }
+            });
+        });
+
+        searchBox.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+
+            faqItems.forEach(item => {
+                const questionText = item.querySelector('.faq-question span:first-child').textContent.toLowerCase();
+                const answerText = item.querySelector('.faq-answer').textContent.toLowerCase();
+
+                if (questionText.includes(searchTerm) || answerText.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                    item.classList.remove('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

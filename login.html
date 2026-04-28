@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — CocoAI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#f5f0e8;--bark:#2c1a0e;--palm:#3a6b35;--leaf:#5d9c52;--sun:#e8a020;--husk:#c47b3a;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'DM Sans',sans-serif;background:var(--bark);min-height:100vh;display:grid;grid-template-columns:1fr 1fr;}
+
+  .panel-left{background:var(--bark);display:flex;flex-direction:column;justify-content:center;padding:4rem;position:relative;overflow:hidden;}
+  .panel-left::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(93,156,82,.25) 0%,transparent 65%);top:-100px;left:-100px;}
+  .panel-left::after{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(232,160,32,.18) 0%,transparent 65%);bottom:80px;right:40px;}
+  .brand{z-index:1;margin-bottom:3rem;}
+  .brand-logo{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--cream);text-decoration:none;display:flex;align-items:center;gap:.5rem;}
+  .brand-logo span{color:var(--leaf);}
+  .brand p{color:rgba(245,240,232,.5);font-size:.9rem;margin-top:.4rem;font-weight:300;}
+  .left-quote{z-index:1;font-family:'Playfair Display',serif;font-size:clamp(1.6rem,2.5vw,2.4rem);font-style:italic;color:var(--cream);line-height:1.35;max-width:380px;}
+  .left-quote em{color:var(--sun);font-style:normal;}
+  .left-sub{z-index:1;margin-top:1.2rem;font-size:.9rem;color:rgba(245,240,232,.5);font-weight:300;max-width:340px;line-height:1.6;}
+
+  .panel-right{background:var(--cream);display:flex;align-items:center;justify-content:center;padding:3rem 4rem;border-radius:2rem 0 0 2rem;}
+  .form-box{width:100%;max-width:400px;}
+  .form-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--bark);margin-bottom:.4rem;}
+  .form-sub{font-size:.9rem;color:#7a6050;margin-bottom:2.2rem;font-weight:300;}
+  .form-sub a{color:var(--palm);text-decoration:none;font-weight:500;}
+  label{display:block;font-size:.82rem;font-weight:500;color:var(--bark);margin-bottom:.45rem;letter-spacing:.03em;}
+  .form-group{margin-bottom:1.4rem;}
+  input[type="text"],input[type="password"]{width:100%;padding:.8rem 1.1rem;border:1.5px solid rgba(44,26,14,.18);border-radius:.7rem;background:#fff;font-family:'DM Sans',sans-serif;font-size:.95rem;color:var(--bark);transition:border-color .2s,box-shadow .2s;outline:none;}
+  input:focus{border-color:var(--leaf);box-shadow:0 0 0 3px rgba(93,156,82,.15);}
+  .btn-submit{width:100%;padding:.9rem;background:var(--palm);color:#fff;border:none;border-radius:.7rem;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:500;cursor:pointer;transition:background .2s,transform .2s;margin-top:.5rem;}
+  .btn-submit:hover{background:var(--leaf);transform:translateY(-2px);}
+  .forgot-link{display:block;text-align:right;font-size:.82rem;color:var(--husk);text-decoration:none;margin-top:-.8rem;margin-bottom:1.2rem;}
+  .forgot-link:hover{color:var(--palm);}
+  .divider{text-align:center;margin:1.4rem 0;color:#b8a090;font-size:.82rem;position:relative;}
+  .divider::before,.divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:rgba(44,26,14,.12);}
+  .divider::before{left:0;} .divider::after{right:0;}
+  .error-msg{background:#fde8e8;border:1px solid #f5a5a5;border-radius:.6rem;padding:.8rem 1rem;color:#a03030;font-size:.88rem;margin-bottom:1.2rem;}
+
+  @media(max-width:768px){body{grid-template-columns:1fr;}.panel-left{display:none;}.panel-right{border-radius:0;padding:3rem 2rem;}}
+</style>
+</head>
+<body>
+
+<div class="panel-left">
+  <div class="brand">
+    <a href="/" class="brand-logo">🥥 Coco<span>AI</span></a>
+    <p>Coconut Maturity Classification Platform</p>
+  </div>
+  <p class="left-quote">"Harvesting at the <em>right stage</em> is the difference between premium yield and wasted crop."</p>
+  <p class="left-sub">Sign in to access your dashboard, run maturity classifications, and view your farm history.</p>
+</div>
+
+<div class="panel-right">
+  <div class="form-box">
+    <h1 class="form-title">Welcome back</h1>
+    <p class="form-sub">No account yet? <a href="/register">Create one free →</a></p>
+
+    <!-- Flask flash message -->
+    <!-- {% with messages = get_flashed_messages() %}{% if messages %}<div class="error-msg">{{ messages[0] }}</div>{% endif %}{% endwith %} -->
+
+    <form method="POST" action="/login">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="your_username" required autofocus>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required>
+      </div>
+      <a href="/forgot" class="forgot-link">Forgot password?</a>
+      <button type="submit" class="btn-submit">Sign In</button>
+    </form>
+    <div class="divider">or</div>
+    <p style="text-align:center;font-size:.88rem;color:#7a6050;">New here? <a href="/register" style="color:var(--palm);font-weight:500;text-decoration:none;">Create an account</a></p>
+  </div>
+</div>
+
+</body>
+</html>
